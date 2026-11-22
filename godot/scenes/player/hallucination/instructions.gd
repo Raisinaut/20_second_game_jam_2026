@@ -17,12 +17,12 @@ func reset_all_alphas() -> void:
 		i.modulate.a = 0
 
 func animate() -> void:
-	#await tween_alpha(self, 1.0, 1.0).finished
-	self.modulate.a = 1.0
+	await tween_alpha(self, 1.0, 1.0).finished
+	#self.modulate.a = 1.0
 	for i in items_to_show:
 		await tween_alpha(i, 1.0, 1.5).finished
-	await get_tree().create_timer(1.5).timeout
-	await tween_alpha(self, 0, 1.5).finished
+	await get_tree().create_timer(2.0).timeout
+	await tween_alpha(self, 0, 2.0).finished
 	animation_finished.emit()
 
 func tween_alpha(node: Control, to_value: float, duration) -> Tween:

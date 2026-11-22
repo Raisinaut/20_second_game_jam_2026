@@ -61,8 +61,12 @@ func _physics_process(delta):
 	move_and_slide()
 
 ## Dampen a variant value according to the blink open amount
-func blink_amount_damper(variant: Variant) -> Variant:
-	var damper = ease(screen_blink.get_open_amount(), 0.4)
+func effect_damper(variant: Variant) -> Variant:
+	var blink_damper: float = ease(screen_blink.get_open_amount(), 0.4)
+	var distortion_damper: float = hallucination.get_distortion_amount()
+	# Choose more significant damper (closer to zero)
+	var damper: float = min(blink_damper, distortion_damper)
+	#print(distortion_damper)
 	return variant * damper
 
 func hallucinate() -> void:
@@ -115,7 +119,7 @@ func handle_movement_event(event: InputEvent) -> void:
 
 func handle_rotation_event(event: InputEvent) -> void:
 	target_rotation = -Vector2(event.screen_relative.y, event.screen_relative.x)
-	target_rotation = blink_amount_damper(target_rotation)
+	target_rotation = effect_damper(target_rotation)
 
 func interact_with_area(area: InteractArea) -> void:
 	print()
@@ -139,7 +143,7 @@ func interact_with_area(area: InteractArea) -> void:
 func update_input_direction() -> void:
 	input_direction = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	target_direction = (transform.basis * Vector3(input_direction.x, 0, input_direction.y)).normalized()
-	target_direction = blink_amount_damper(target_direction)
+	target_direction = effect_damper(target_direction)
 
 func update_velocity(delta: float) -> void:
 	var new_velocity := Vector3(0, velocity.y, 0)

@@ -19,7 +19,10 @@ func splash() -> void:
 
 func interact(with_item: Item) -> void:
 	if !with_item:
-		print("I'm not holding anything to add.")
+		if GameManager.player:
+			GameManager.player.hallucinate()
+		else:
+			push_error("Game manager does not have a reference to player!")
 		return
 	with_item.consumed = true
 	with_item.interaction_disabled = true

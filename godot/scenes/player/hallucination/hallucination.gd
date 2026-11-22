@@ -3,12 +3,11 @@ extends PanelContainer
 @onready var instructions = %Instructions
 @onready var distortion: TextureRect = %Distortion
 @onready var distortion_shader: ShaderMaterial = distortion.material
-@onready var text_background: TextureRect = %TextBackground
 
 var max_distortion: float = 0.025
-var max_tint_alpha: float = 0.7
+var max_tint_alpha: float = 0.5
 var distortion_tween: Tween = null
-
+var animating: bool = false
 
 func _ready() -> void:
 	stop_effects()
@@ -18,11 +17,18 @@ func stop_effects() -> void:
 	animate_distortion(0, 0)
 
 func animate() -> void:
+	if animating:
+		return
+	animating = true
 	distortion.show()
 	await animate_distortion(1.0, 1.5).finished
 	await instructions.animate()
 	await animate_distortion(0.0, 1.5).finished
 	distortion.hide()
+	animating = false
+
+func get_distortion_amount() -> float:
+	return 1.0 - get_distortion_strength() / max_distortion
 
 
 # ANIMATION --------------------------------------------------------------------

@@ -32,10 +32,16 @@ func current_is_valid() -> bool:
 func correct() -> void:
 	print("Correct solution: ", name)
 
+func incorrect() -> void:
+	pass
+
 func validate() -> void:
 	if current_is_valid():
 		correct()
 		solved = true
+	else:
+		incorrect()
+		solved = false
 
 
 # SIGNALS ----------------------------------------------------------------------
@@ -63,5 +69,4 @@ func _on_validity_check_timer_timeout() -> void:
 func set_solved(state: bool) -> void:
 	if state == true && not solved:
 		just_solved.emit() # Emit signal when first solved
-		GameManager.player.hallucinate() # FIXME: Hacky solution
 	solved = state
