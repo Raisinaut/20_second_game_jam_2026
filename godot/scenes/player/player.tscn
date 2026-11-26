@@ -5,20 +5,36 @@
 [ext_resource type="Script" uid="uid://2k6qewgli2i3" path="res://scenes/player/detection_ray.gd" id="2_gmlin"]
 [ext_resource type="Script" uid="uid://iknsftdmwyp" path="res://scenes/player/hand_position.gd" id="3_lvxji"]
 [ext_resource type="Script" uid="uid://bysc1lxgx3cf5" path="res://scenes/player/blink/blink_timer.gd" id="4_fm80t"]
-[ext_resource type="Texture2D" uid="uid://bqpbkx4kbbe40" path="res://assets/textures/icons/icon_closed_eye.png" id="5_0owmy"]
+[ext_resource type="Texture2D" uid="uid://bqpbkx4kbbe40" path="res://assets/textures/ui/icons/icon_closed_eye.png" id="5_0owmy"]
 [ext_resource type="Shader" uid="uid://dvx18atpmlc16" path="res://shaders/eyelid_blink.gdshader" id="5_p47bc"]
 [ext_resource type="Script" uid="uid://1txdb77f6hi3" path="res://scenes/player/blink/screen_blink.gd" id="6_75vfm"]
 [ext_resource type="FontFile" uid="uid://jd6m8sku4p2" path="res://assets/fonts/Germania_One/GermaniaOne-Regular.ttf" id="7_h17s1"]
 [ext_resource type="Script" uid="uid://k151nb7axhnx" path="res://scenes/player/interaction_ui.gd" id="7_je7p5"]
-[ext_resource type="Texture2D" uid="uid://lwhscsdarwba" path="res://assets/textures/icons/progress_ring.png" id="7_qek5x"]
+[ext_resource type="Texture2D" uid="uid://lwhscsdarwba" path="res://assets/textures/ui/icons/progress_ring.png" id="7_qek5x"]
 [ext_resource type="FontFile" uid="uid://bh0h3emcs11mc" path="res://assets/fonts/New_Rocker/NewRocker-Regular.ttf" id="9_5gtgg"]
 [ext_resource type="Script" uid="uid://b4xbbxxxgaxgd" path="res://general/utility/alpha_flasher.gd" id="9_fcs02"]
 [ext_resource type="Script" uid="uid://ssh031oa0qfu" path="res://scenes/player/blink/blink_progess.gd" id="11_gx1jg"]
+[ext_resource type="AudioStream" uid="uid://dg3xg6co01oo" path="res://assets/audio/ambience/hallucination_sfx.wav" id="15_4hvnv"]
 [ext_resource type="Script" uid="uid://cp5j2ixmcg7be" path="res://scenes/player/hallucination/hallucination.gd" id="15_fcs02"]
 [ext_resource type="Theme" uid="uid://cjluc4nvk0ein" path="res://themes/hallucination/hallucination_theme.tres" id="15_myrg7"]
+[ext_resource type="Script" uid="uid://kopt0yo4uk3p" path="res://general/classes/audio_fader.gd" id="16_bbmj2"]
 [ext_resource type="Shader" uid="uid://btpeb6ralt2oo" path="res://shaders/screen_warp.gdshader" id="17_kvlxm"]
 [ext_resource type="Texture2D" uid="uid://c00udalt2ktrv" path="res://assets/textures/temp/test_screenshot.png" id="18_uf5tr"]
 [ext_resource type="Script" uid="uid://cfpyp8at8lsqc" path="res://scenes/player/hallucination/instructions.gd" id="19_lgqa7"]
+[ext_resource type="AudioStream" uid="uid://bbhvfeunwb8s5" path="res://assets/audio/sfx/use_invalid.wav" id="20_3j4b4"]
+[ext_resource type="Script" uid="uid://c7i8l2uk7o2my" path="res://general/classes/variable_stream_player.gd" id="20_8ydkj"]
+[ext_resource type="AudioStream" uid="uid://b4vjbo16ta1kn" path="res://assets/audio/ambience/blink_noise.wav" id="20_ioxgp"]
+[ext_resource type="AudioStream" uid="uid://c4ofxtck5b5c3" path="res://assets/audio/ambience/pick_up_sfx.wav" id="22_yj68g"]
+[ext_resource type="Script" uid="uid://d17uaxr1t6lb4" path="res://general/classes/variable_stream_player_3d.gd" id="24_cnsyf"]
+[ext_resource type="AudioStream" uid="uid://dtxkrcwg3w8cs" path="res://assets/audio/sfx/footsteps/normal/step_normal-01.wav" id="27_4hvnv"]
+[ext_resource type="AudioStream" uid="uid://d4mca0cbx3iu3" path="res://assets/audio/sfx/footsteps/quiet/step_quiet-05.wav" id="27_uniwh"]
+[ext_resource type="AudioStream" uid="uid://bnyvbn3h28g0h" path="res://assets/audio/sfx/footsteps/normal/step_normal-02.wav" id="28_bbmj2"]
+[ext_resource type="AudioStream" uid="uid://b0jjt55xjx6x5" path="res://assets/audio/sfx/footsteps/normal/step_normal-03.wav" id="29_kxw46"]
+[ext_resource type="AudioStream" uid="uid://dmk8ayt64gqxt" path="res://assets/audio/sfx/footsteps/normal/step_normal-05.wav" id="30_8qxvo"]
+[ext_resource type="AudioStream" uid="uid://bfua8drnhimfi" path="res://assets/audio/sfx/footsteps/normal/step_normal-06.wav" id="31_5q8fn"]
+[ext_resource type="AudioStream" uid="uid://dmxjf1y0yopqh" path="res://assets/audio/sfx/footsteps/normal/step_normal-07.wav" id="32_wva7c"]
+[ext_resource type="AudioStream" uid="uid://b78o2mhlrqinn" path="res://assets/audio/sfx/footsteps/normal/step_normal-08.wav" id="33_7obkq"]
+[ext_resource type="AudioStream" uid="uid://bc84ff2rn5cfm" path="res://assets/audio/sfx/footsteps/normal/step_normal-09.wav" id="34_vo27k"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bvnae"]
 
@@ -67,7 +83,7 @@ colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.6431373, 0, 0, 0, 0.6431373, 0,
 gradient = SubResource("Gradient_uf5tr")
 
 [sub_resource type="Gradient" id="Gradient_lgqa7"]
-offsets = PackedFloat32Array(0.40983605, 0.74590164)
+offsets = PackedFloat32Array(0.40983605, 0.921875)
 colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_lgqa7"]
@@ -98,7 +114,7 @@ mesh = SubResource("CapsuleMesh_bvnae")
 
 [node name="HeadPosition" type="Node3D" parent="." unique_id=1054445876]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6707466, 0)
+transform = Transform3D(1, 0, 0, 0, 0.85536426, 0.518027, 0, -0.518027, 0.85536426, 0, 1.6707466, 0)
 
 [node name="Camera3D" type="Camera3D" parent="HeadPosition" unique_id=531707915]
 physics_interpolation_mode = 1
@@ -236,6 +252,14 @@ theme = ExtResource("15_myrg7")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_bvnae")
 script = ExtResource("15_fcs02")
 
+[node name="ChantSFX" type="AudioStreamPlayer" parent="Overlay/Hallucination" unique_id=2142544101]
+stream = ExtResource("15_4hvnv")
+volume_db = -4.0
+
+[node name="AudioFader" type="Node" parent="Overlay/Hallucination/ChantSFX" unique_id=972953428]
+script = ExtResource("16_bbmj2")
+metadata/_custom_type_script = "uid://kopt0yo4uk3p"
+
 [node name="ScreenEfffects" type="MarginContainer" parent="Overlay/Hallucination" unique_id=1695994829]
 layout_mode = 2
 
@@ -303,7 +327,7 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 bbcode_enabled = true
-text = "[wave amp=40.0 freq=3.0 connected=0]Add mushroom colored of sky,[/wave]"
+text = "[wave amp=40.0 freq=3.0 connected=0]Add a mushroom colored of sky,[/wave]"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -312,7 +336,7 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 bbcode_enabled = true
-text = "[wave amp=40.0 freq=3.0 connected=0]Then light scents of winter,[/wave]"
+text = "[wave amp=40.0 freq=3.0 connected=0]Then light the scents of winter,[/wave]"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -336,3 +360,37 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("PlaceholderTexture2D_0owmy")
 script = ExtResource("6_75vfm")
+
+[node name="BloodRushSFX" type="AudioStreamPlayer" parent="Overlay/ScreenBlink" unique_id=38137742]
+stream = ExtResource("20_ioxgp")
+volume_db = 2.0
+bus = &"SFX"
+
+[node name="UseInvalidSFX" type="AudioStreamPlayer" parent="." unique_id=2059063233]
+unique_name_in_owner = true
+stream = ExtResource("20_3j4b4")
+volume_db = -8.0
+pitch_scale = 1.0137165
+script = ExtResource("20_8ydkj")
+pitch_variance = 0.03
+metadata/_custom_type_script = "uid://c7i8l2uk7o2my"
+
+[node name="PickUpSFX" type="AudioStreamPlayer" parent="." unique_id=1276950765]
+unique_name_in_owner = true
+stream = ExtResource("22_yj68g")
+volume_db = -2.0
+pitch_scale = 0.91720766
+bus = &"SFX"
+script = ExtResource("20_8ydkj")
+pitch_variance = 0.05
+base_pitch = 0.88
+metadata/_custom_type_script = "uid://c7i8l2uk7o2my"
+
+[node name="FootstepPlayer" type="AudioStreamPlayer3D" parent="." unique_id=227110515]
+unique_name_in_owner = true
+stream = ExtResource("27_uniwh")
+pitch_scale = 0.99551487
+script = ExtResource("24_cnsyf")
+audio_files = Array[AudioStream]([ExtResource("27_4hvnv"), ExtResource("28_bbmj2"), ExtResource("29_kxw46"), ExtResource("30_8qxvo"), ExtResource("31_5q8fn"), ExtResource("32_wva7c"), ExtResource("33_7obkq"), ExtResource("34_vo27k")])
+pitch_variance = 0.06
+metadata/_custom_type_script = "uid://d17uaxr1t6lb4"

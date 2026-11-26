@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NoteData" format=3 uid="uid://bcle1c4ddue21"]
+
+[ext_resource type="AudioStream" uid="uid://cf5gr0xv72isb" path="res://assets/audio/sfx/melody_notes/note_g4_reverb.wav" id="1_ulovv"]
+[ext_resource type="Script" uid="uid://uyhiyg2tjpt4" path="res://data/note_data/_note_data.gd" id="2_1g1qi"]
+
+[resource]
+script = ExtResource("2_1g1qi")
+note = "G"
+audio = ExtResource("1_ulovv")
+metadata/_custom_type_script = "uid://uyhiyg2tjpt4"

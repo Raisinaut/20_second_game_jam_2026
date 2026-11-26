@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dryejdx3q61vv"]
+
+[ext_resource type="PackedScene" uid="uid://dq32t2msgo7nn" path="res://assets/models/furniture/shelf_tall.blend" id="1_2hqk3"]
+
+[node name="ShelfTall" type="Node3D" unique_id=150743920]
+
+[node name="shelf_tall" parent="." unique_id=874837965 instance=ExtResource("1_2hqk3")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+
+[editable path="shelf_tall"]

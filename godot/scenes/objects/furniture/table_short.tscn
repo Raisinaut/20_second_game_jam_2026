@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://pv3wmlrp6y8f"]
+
+[ext_resource type="PackedScene" uid="uid://dwvdpsogyni3n" path="res://assets/models/furniture/table_short.blend" id="1_bn855"]
+
+[node name="TableShort" type="Node3D" unique_id=62143013]
+
+[node name="table_short" parent="." unique_id=283998459 instance=ExtResource("1_bn855")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)

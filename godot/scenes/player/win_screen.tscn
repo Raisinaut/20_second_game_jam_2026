@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://c8d2uuju7re6v"]
+
+[ext_resource type="Theme" uid="uid://cjluc4nvk0ein" path="res://themes/hallucination/hallucination_theme.tres" id="1_1qd2x"]
+[ext_resource type="Script" uid="uid://cfpyp8at8lsqc" path="res://scenes/player/hallucination/instructions.gd" id="2_sxqt8"]
+
+[sub_resource type="Gradient" id="Gradient_1qd2x"]
+colors = PackedColorArray(0, 0, 0, 0.42745098, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bvnae"]
+gradient = SubResource("Gradient_1qd2x")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="WinScreen" type="MarginContainer" unique_id=1225770433 node_paths=PackedStringArray("items_to_show")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1qd2x")
+script = ExtResource("2_sxqt8")
+items_to_show = [NodePath("MarginContainer/VBoxContainer/Part1"), NodePath("MarginContainer/VBoxContainer/Part2"), NodePath("MarginContainer/VBoxContainer/Part3")]
+
+[node name="Vignette" type="TextureRect" parent="." unique_id=1963559136]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_bvnae")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=803782264]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=625487800]
+layout_mode = 2
+
+[node name="Part1" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=75387971]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
+text = "[wave amp=40.0 freq=2.0 connected=0]Congratulations[/wave]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Part2" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=2109269333]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 60
+bbcode_enabled = true
+text = "[wave amp=40.0 freq=2.0 connected=0]The curse has lifted[/wave]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Part3" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1212912934]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 60
+bbcode_enabled = true
+text = "[wave amp=40.0 freq=2.0 connected=0]Thanks for playing :)[/wave]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1

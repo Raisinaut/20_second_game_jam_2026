@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://catf6y0mb6li3"]
+
+[ext_resource type="Script" uid="uid://hso8b2nrv6uv" path="res://scenes/rooms/puzzle_controllers/puzzle_coordinator/puzzle_coordinator.gd" id="1_osard"]
+[ext_resource type="PackedScene" uid="uid://m83jhrhseqqj" path="res://scenes/rooms/puzzle_controllers/cauldron_puzzle/cauldron_puzzle.tscn" id="2_qf3co"]
+[ext_resource type="PackedScene" uid="uid://btr2xos1vimxa" path="res://scenes/rooms/puzzle_controllers/skull_puzzle/skull_melody.tscn" id="3_jqg83"]
+[ext_resource type="PackedScene" uid="uid://bd5r14kut7u24" path="res://scenes/rooms/puzzle_controllers/incense_puzzle/incense_puzzle.tscn" id="4_mfbhk"]
+
+[node name="PuzzleCoordinator" type="Node" unique_id=1866022859]
+script = ExtResource("1_osard")
+
+[node name="CauldronPuzzle" parent="." unique_id=733874420 instance=ExtResource("2_qf3co")]
+
+[node name="IncensePuzzle" parent="." unique_id=1938728787 instance=ExtResource("4_mfbhk")]
+
+[node name="SkullMelody" parent="." unique_id=1947426727 instance=ExtResource("3_jqg83")]

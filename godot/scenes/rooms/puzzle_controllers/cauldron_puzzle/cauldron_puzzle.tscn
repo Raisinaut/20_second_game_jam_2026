@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://m83jhrhseqqj"]
+
+[ext_resource type="Script" uid="uid://j5sk75jj14li" path="res://scenes/rooms/puzzle_controllers/cauldron_puzzle/cauldron_puzzle.gd" id="1_nihlr"]
+
+[node name="CauldronPuzzle" type="Node" unique_id=733874420]
+script = ExtResource("1_nihlr")
+target = Array[String](["Cyan Toadstool"])

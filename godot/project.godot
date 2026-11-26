@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Loop Room"
-run/main_scene="uid://blg4sh7nec4ck"
+run/main_scene="uid://dp7ngmon2hfh4"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://bdddmewitv8tm"
 
 ParticleManager="*uid://dkfsvqvs8mdbt"
 GameManager="*uid://c8hjcr2esgrkq"
+Screenshots="*uid://kj6n63bix0me"
 
 [display]
 
@@ -30,6 +31,10 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/screenshot_tool/plugin.cfg")
 
 [global_group]
 

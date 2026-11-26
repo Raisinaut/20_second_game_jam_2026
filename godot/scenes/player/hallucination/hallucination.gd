@@ -3,6 +3,9 @@ extends PanelContainer
 @onready var instructions = %Instructions
 @onready var distortion: TextureRect = %Distortion
 @onready var distortion_shader: ShaderMaterial = distortion.material
+@onready var chant_sfx: AudioStreamPlayer = $ChantSFX
+@onready var audio_fader: AudioFader = $ChantSFX/AudioFader
+
 
 var max_distortion: float = 0.025
 var max_tint_alpha: float = 0.5
@@ -19,10 +22,17 @@ func stop_effects() -> void:
 func animate() -> void:
 	if animating:
 		return
+	# Play sfx
+	audio_fader.reset_player_volume()
+	chant_sfx.play()
+	# Animate
 	animating = true
 	distortion.show()
-	await animate_distortion(1.0, 1.5).finished
+	animate_distortion(1.0, 1.5)
+	instructions.reset_all_alphas()
 	await instructions.animate()
+	# Fade out sfx
+	audio_fader.tween_player_volume(-45.0)
 	await animate_distortion(0.0, 1.5).finished
 	distortion.hide()
 	animating = false

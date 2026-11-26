@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://qwjo1bqtuomb"]
+
+[ext_resource type="PackedScene" uid="uid://cml0impkbvy2a" path="res://scenes/objects/interactable/classes/item.tscn" id="1_dl1in"]
+[ext_resource type="Script" uid="uid://b0wvbk1jpef58" path="res://scenes/objects/interactable/items/scripts/candle.gd" id="1_logp8"]
+[ext_resource type="Resource" uid="uid://b2j2ri0j0nuuw" path="res://data/item_data/dat_candle.tres" id="2_3o3cs"]
+[ext_resource type="PackedScene" uid="uid://cqvrpj3crp65d" path="res://assets/models/candle.blend" id="3_ngktn"]
+[ext_resource type="Script" uid="uid://e8st8lfqdfn6" path="res://scenes/objects/lights/flicker_light.gd" id="4_y0ay8"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_nfxjr"]
+height = 0.32647705
+radius = 0.111328125
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_57icl"]
+radius = 0.20750238
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_37yhw"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_rldh3"]
+material = SubResource("StandardMaterial3D_37yhw")
+radius = 0.025
+height = 0.05
+
+[sub_resource type="Curve" id="Curve_oaqo5"]
+_data = [Vector2(0, 0), 0.0, 7.9454546, 0, 0, Vector2(0.33082706, 1), 0.0, 0.0, 0, 0, Vector2(0.9999999, 0.009523869), -3.1090913, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_auw0m"]
+offsets = PackedFloat32Array(0, 0.29166666, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.9783711, 0.7794034, 0.41804722, 1, 0.9429186, 0.4532323, 0.38333783, 0.99607843)
+
+[node name="Candle" unique_id=1110393097 instance=ExtResource("1_dl1in")]
+script = ExtResource("1_logp8")
+data = ExtResource("2_3o3cs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" parent_id_path=PackedInt32Array(769446126) index="0" unique_id=1680746476]
+shape = SubResource("CylinderShape3D_nfxjr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1076135729]
+shape = SubResource("SphereShape3D_57icl")
+
+[node name="candle" parent="." index="2" unique_id=986422369 instance=ExtResource("3_ngktn")]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, -0.16713662, 0)
+
+[node name="Candle" parent="candle" index="0" unique_id=817588188]
+cast_shadow = 0
+
+[node name="Wick" parent="candle/Candle" index="0" unique_id=1330640856]
+cast_shadow = 0
+
+[node name="Circle" parent="candle" index="1" unique_id=1429332391]
+cast_shadow = 0
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." index="3" unique_id=1404406982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1795284, 0)
+cast_shadow = 0
+amount = 20
+lifetime = 0.06999999999999999
+lifetime_randomness = 0.67
+mesh = SubResource("SphereMesh_rldh3")
+direction = Vector3(0, 1, 0)
+spread = 6.43
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+scale_amount_curve = SubResource("Curve_oaqo5")
+color_ramp = SubResource("Gradient_auw0m")
+
+[node name="Light" type="OmniLight3D" parent="." index="4" unique_id=1827964597]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28076404, 0)
+light_color = Color(1, 0.89166665, 0.74, 1)
+light_energy = 0.5
+light_bake_mode = 1
+shadow_enabled = true
+shadow_bias = 0.005
+omni_range = 6.0
+omni_attenuation = 1.1
+script = ExtResource("4_y0ay8")
+fluctation = 0.05
+
+[editable path="candle"]

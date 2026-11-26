@@ -18,6 +18,11 @@ const DECEL := 20.0
 @onready var interaction_ui = %InteractionUI
 @onready var hallucination = %Hallucination
 
+@onready var use_invalid_sfx: VariableStreamPlayer = %UseInvalidSFX
+@onready var pick_up_sfx: VariableStreamPlayer = %PickUpSFX
+@onready var footstep_player: VariableStreamPlayer3D = %FootstepPlayer
+
+
 enum MovementModes {
 	WALK,
 	CROUCH,
@@ -37,7 +42,8 @@ var input_direction := Vector2.ZERO
 var target_direction := Vector3.ZERO
 
 var held_object: Item = null: set = set_held_object
-
+var step_distance: float = 1.2
+var distance_since_step: float = 0.0
 
 func _ready() -> void:
 	GameManager.player = self
@@ -57,6 +63,7 @@ func _process(delta):
 	update_interaction_text()
 
 func _physics_process(delta):
+	update_step(delta)
 	update_rotation(delta)
 	move_and_slide()
 
@@ -66,14 +73,19 @@ func effect_damper(variant: Variant) -> Variant:
 	var distortion_damper: float = hallucination.get_distortion_amount()
 	# Choose more significant damper (closer to zero)
 	var damper: float = min(blink_damper, distortion_damper)
-	#print(distortion_damper)
 	return variant * damper
 
 func hallucinate() -> void:
 	hallucination.animate()
 
+func stop_blinking() -> void:
+	print("stop blinking")
+	blink_timer.stop()
+	if screen_blink.is_blinking():
+		screen_blink.blink_open()
 
-# INPUT EVENTS -----------------------------------------------------------------
+
+# INPUT EVENTS -----------------------------------------------------------------e
 func _input(event: InputEvent) -> void:
 	if input_disabled:
 		return
@@ -179,12 +191,19 @@ func update_interaction_text() -> void:
 	else:
 		interaction_ui.clear_text()
 
+func update_step(delta) -> void:
+	distance_since_step += velocity.length() * delta
+	if distance_since_step > step_distance:
+		footstep_player.play_random()
+		distance_since_step = 0
+
 
 # SETTERS ----------------------------------------------------------------------
 func set_held_object(object: Item) -> void:
 	var held_object_prev: Item = held_object
 	held_object = object
 	if held_object:
+		pick_up_sfx.play_random() 
 		print("Connect signals to ", object)
 		# Connect signals
 		held_object.just_consumed.connect(_on_held_object_just_consumed)

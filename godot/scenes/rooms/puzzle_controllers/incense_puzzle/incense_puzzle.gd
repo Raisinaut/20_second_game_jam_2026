@@ -1,18 +1,13 @@
-extends Node
-
-signal just_solved
+extends Puzzle
 
 @export var target: Array[String] = []
 
 @onready var incenses = get_tree().get_nodes_in_group("scent_puzzle")
-@onready var validity_check_timer: Timer = %ValidityCheckTimer
 
 var current_scents: Array[String] = []
-var solved: bool = false : set = set_solved
 
 
 func _ready() -> void:
-	validity_check_timer.timeout.connect(_on_validity_check_timer_timeout)
 	connect_element_signals()
 
 func connect_element_signals() -> void:
@@ -31,8 +26,10 @@ func current_is_valid() -> bool:
 
 func correct() -> void:
 	print("Correct solution: ", name)
+	pass
 
 func incorrect() -> void:
+	print("Incorrect solution: ", name)
 	pass
 
 func validate() -> void:
@@ -46,27 +43,17 @@ func validate() -> void:
 
 # SIGNALS ----------------------------------------------------------------------
 func _on_incense_started_burning(scent: String) -> void:
-	if current_scents.size() == 0:
-		validity_check_timer.start() # start timer on first burnwWw
 	current_scents.append(scent)
-	print("Added scent: ", scent)
-	print("Current scents: ", current_scents)
+	#print("Added scent: ", scent)
+	#print("Current scents: ", current_scents)
+	validate()
 
 func _on_incense_stopped_burning(scent: String) -> void:
 	current_scents.erase(scent)
-	print("Removed scent: ", scent)
-	print("Current scents: ", current_scents)
+	#print("Removed scent: ", scent)
+	#print("Current scents: ", current_scents)
+	validate()
 
 func _on_incense_tree_exited(i: Incense) -> void:
 	incenses.erase(i)
 	current_scents.erase(i.scent)
-
-func _on_validity_check_timer_timeout() -> void:
-	validate()
-
-
-# SETTERS ----------------------------------------------------------------------
-func set_solved(state: bool) -> void:
-	if state == true && not solved:
-		just_solved.emit() # Emit signal when first solved
-	solved = state

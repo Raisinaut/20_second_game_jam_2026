@@ -1,0 +1,417 @@
+[gd_scene format=3 uid="uid://dp7ngmon2hfh4"]
+
+[ext_resource type="Environment" uid="uid://5bddj5f2l2fb" path="res://scenes/rooms/environments/room_env.tres" id="1_6su34"]
+[ext_resource type="Script" uid="uid://cxno8e6mjx8kv" path="res://scenes/rooms/reset_level.gd" id="1_g11l0"]
+[ext_resource type="PackedScene" uid="uid://c8d2uuju7re6v" path="res://scenes/player/win_screen.tscn" id="2_14q0b"]
+[ext_resource type="PackedScene" uid="uid://catf6y0mb6li3" path="res://scenes/rooms/puzzle_controllers/puzzle_coordinator/puzzle_coordinator.tscn" id="2_tb5li"]
+[ext_resource type="PackedScene" uid="uid://871h3eq6rbp0" path="res://scenes/player/player.tscn" id="3_1jbyl"]
+[ext_resource type="PackedScene" uid="uid://qwjo1bqtuomb" path="res://scenes/objects/interactable/items/scenes/candle.tscn" id="4_3lpv8"]
+[ext_resource type="PackedScene" uid="uid://bcat8ykk7v7y3" path="res://scenes/objects/interactable/cauldron/cauldron.tscn" id="5_wivb0"]
+[ext_resource type="PackedScene" uid="uid://c4fhdhv71wiv1" path="res://scenes/objects/interactable/items/scenes/incense.tscn" id="5_xbsg4"]
+[ext_resource type="Script" uid="uid://bs008ddw6s1g8" path="res://data/item_data/_item_data.gd" id="6_wivb0"]
+[ext_resource type="PackedScene" uid="uid://dind8obhbx4ff" path="res://scenes/objects/interactable/items/scenes/key.tscn" id="7_g11l0"]
+[ext_resource type="PackedScene" uid="uid://c3mea6qasc10u" path="res://scenes/objects/interactable/items/scenes/mallet.tscn" id="8_sqs31"]
+[ext_resource type="PackedScene" uid="uid://0djalyjsk3qx" path="res://scenes/objects/interactable/items/scenes/skull.tscn" id="9_e2afd"]
+[ext_resource type="PackedScene" uid="uid://pld6wvrp827m" path="res://scenes/objects/interactable/items/scenes/toadstool.tscn" id="10_pio1d"]
+[ext_resource type="Resource" uid="uid://bcle1c4ddue21" path="res://data/note_data/note_g4.tres" id="11_2dmuu"]
+[ext_resource type="PackedScene" uid="uid://dryejdx3q61vv" path="res://scenes/objects/furniture/shelf_tall.tscn" id="11_xbsg4"]
+[ext_resource type="AudioStream" uid="uid://bd02egg0ondw7" path="res://assets/audio/sfx/melody_notes/note_a5_reverb.wav" id="12_2ey61"]
+[ext_resource type="Resource" uid="uid://bh5ca2r32bv4i" path="res://data/note_data/note_d4.tres" id="12_14q0b"]
+[ext_resource type="Resource" uid="uid://b3et2rux3xxni" path="res://data/note_data/note_e4.tres" id="13_q1s3f"]
+[ext_resource type="Resource" uid="uid://ddqsf66xicury" path="res://data/note_data/note_b5.tres" id="14_mr6bs"]
+[ext_resource type="PackedScene" uid="uid://dexgqxhx0xrfn" path="res://scenes/objects/furniture/table_long.tscn" id="14_sqs31"]
+[ext_resource type="Resource" uid="uid://c3jumnq67qajo" path="res://data/note_data/note_a5.tres" id="15_2dmuu"]
+[ext_resource type="PackedScene" uid="uid://pv3wmlrp6y8f" path="res://scenes/objects/furniture/table_short.tscn" id="15_e2afd"]
+[ext_resource type="PackedScene" uid="uid://chmvd7g0v33l5" path="res://scenes/objects/interactable/stations/music_box/music_box.tscn" id="16_pio1d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_82sw0"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bvnae"]
+material = SubResource("StandardMaterial3D_82sw0")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="Curve" id="Curve_3r2x4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.82014394, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -7.2173133, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_ysh8l"]
+_data = [Vector2(0, 0.36538458), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="Resource" id="Resource_14q0b"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Toadstool"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_q1s3f"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Toadstool"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_mr6bs"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Toadstool"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_q8fj5"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Toadstool"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_xqarm"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Toadstool"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_bt7ms"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Toadstool"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_7vo2i"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Toadstool"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_pivch"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Toadstool"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_j1u8h"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Incense"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_w6e77"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Incense"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_ystin"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Incense"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_kb430"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Incense"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_485hv"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Incense"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_xvwct"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Incense"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_myrx7"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Incense"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="Resource" id="Resource_ysh8l"]
+resource_local_to_scene = true
+script = ExtResource("6_wivb0")
+item_name = "Incense"
+metadata/_custom_type_script = "uid://bs008ddw6s1g8"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pio1d"]
+albedo_color = Color(0.44, 0.3938, 0.3608, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1l7gq"]
+material = SubResource("StandardMaterial3D_pio1d")
+size = Vector3(10, 1, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2dmuu"]
+albedo_color = Color(0.23753911, 0.23753914, 0.23753908, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14q0b"]
+material = SubResource("StandardMaterial3D_2dmuu")
+size = Vector3(10, 1, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4tpuv"]
+albedo_color = Color(0.36, 0.28440002, 0.234, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bvnae"]
+material = SubResource("StandardMaterial3D_4tpuv")
+size = Vector3(10, 1, 10)
+
+[node name="MainRoom" type="Node3D" unique_id=1464852015]
+script = ExtResource("1_g11l0")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=909971339]
+layer = 10
+
+[node name="WinScreen" parent="CanvasLayer" unique_id=1225770433 instance=ExtResource("2_14q0b")]
+unique_name_in_owner = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1853712214]
+environment = ExtResource("1_6su34")
+
+[node name="PuzzleCoordinator" parent="." unique_id=1866022859 instance=ExtResource("2_tb5li")]
+unique_name_in_owner = true
+
+[node name="Room" type="Node3D" parent="." unique_id=804237767]
+
+[node name="BalloonParticles" type="CPUParticles3D" parent="Room" unique_id=1588526759]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0586634, 3.4356995, -1.1271449)
+emitting = false
+amount = 40
+lifetime = 1.6
+one_shot = true
+speed_scale = 0.3
+explosiveness = 0.93
+lifetime_randomness = 0.3
+mesh = SubResource("CapsuleMesh_bvnae")
+emission_shape = 3
+emission_box_extents = Vector3(2.335, 0.515, 3.305)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+gravity = Vector3(0, -1, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 4.0
+damping_min = 3.0
+damping_max = 3.0
+scale_amount_curve = SubResource("Curve_3r2x4")
+color = Color(1.92523e-07, 0.602238, 0.67090523, 1)
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_ysh8l")
+
+[node name="CenterPivot" type="Marker3D" parent="Room" unique_id=826457509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0510912, 1.9092741, -1.2939677)
+
+[node name="Entities" type="Node3D" parent="Room" unique_id=629152237]
+
+[node name="Character" type="Node3D" parent="Room/Entities" unique_id=1095582474]
+
+[node name="Player" parent="Room/Entities/Character" unique_id=2052388260 instance=ExtResource("3_1jbyl")]
+unique_name_in_owner = true
+transform = Transform3D(0.74673504, 0, 0.6651216, 0, 1, 0, -0.6651216, 0, 0.74673504, -2.689, 0, -2.611)
+
+[node name="Objects" type="Node3D" parent="Room/Entities" unique_id=627049933]
+
+[node name="Furniture" type="Node3D" parent="Room/Entities/Objects" unique_id=639821196]
+
+[node name="ShelfTall" parent="Room/Entities/Objects/Furniture" unique_id=150743920 instance=ExtResource("11_xbsg4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2107043, 0, -1.4667386)
+
+[node name="ShelfTall2" parent="Room/Entities/Objects/Furniture" unique_id=71849945 instance=ExtResource("11_xbsg4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8810603, 0, -4.1827726)
+
+[node name="ShelfTall3" parent="Room/Entities/Objects/Furniture" unique_id=716976479 instance=ExtResource("11_xbsg4")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.17123997, 0, -2.980589)
+
+[node name="ShelfTall4" parent="Room/Entities/Objects/Furniture" unique_id=1278533293 instance=ExtResource("11_xbsg4")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -0.7389196, 0, 0.8906672)
+
+[node name="Stations" type="Node3D" parent="Room/Entities/Objects" unique_id=1707401154]
+
+[node name="Cauldron" parent="Room/Entities/Objects/Stations" unique_id=1056703813 instance=ExtResource("5_wivb0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5033526, 0, -3.5782886)
+
+[node name="Items" type="Node3D" parent="Room/Entities/Objects" unique_id=1585720344]
+
+[node name="Candles" type="Node3D" parent="Room/Entities/Objects/Items" unique_id=532157985]
+
+[node name="Candle" parent="Room/Entities/Objects/Items/Candles" unique_id=1110393097 groups=["cauldron_puzzle"] instance=ExtResource("4_3lpv8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1983571, 0.91623604, -2.0218906)
+
+[node name="Candle3" parent="Room/Entities/Objects/Items/Candles" unique_id=1850267962 groups=["cauldron_puzzle"] instance=ExtResource("4_3lpv8")]
+transform = Transform3D(-0.9890091, 0, -0.14785561, 0, 1, 0, 0.14785561, 0, -0.9890091, -3.2395926, 1.1671454, 0.8893714)
+
+[node name="Toadstools" type="Node3D" parent="Room/Entities/Objects/Items" unique_id=785290815]
+
+[node name="ToadstoolPurple" parent="Room/Entities/Objects/Items/Toadstools" unique_id=1955539081 groups=["cauldron_puzzle"] instance=ExtResource("10_pio1d")]
+transform = Transform3D(0.9219319, -0.32257086, -0.21445218, -0.001465688, 0.55072725, -0.834684, 0.3873494, 0.76983607, 0.5072602, 0.12498337, 0.75288856, -2.7193732)
+color_name = "Purple"
+cap_color = Color(0.6140704, 0.28971004, 0.80616635, 1)
+data = SubResource("Resource_14q0b")
+
+[node name="ToadstoolRed" parent="Room/Entities/Objects/Items/Toadstools" unique_id=2067404290 groups=["cauldron_puzzle"] instance=ExtResource("10_pio1d")]
+transform = Transform3D(-0.8008574, -0.50050086, -0.32882583, -0.0014657226, 0.5507272, -0.83468425, 0.5988536, -0.667981, -0.4417875, 0.14649785, 1.3545829, -2.984398)
+color_name = "Red"
+cap_color = Color(0.8509804, 0.28235295, 0.2627451, 1)
+data = SubResource("Resource_q1s3f")
+
+[node name="ToadstoolGreen" parent="Room/Entities/Objects/Items/Toadstools" unique_id=1740049883 groups=["cauldron_puzzle"] instance=ExtResource("10_pio1d")]
+transform = Transform3D(-0.4481024, 0.6518969, -0.61174756, 0.8240873, 0.5664629, 1.1952478e-10, 0.34653226, -0.5041332, -0.7910535, -0.92913175, 0.35084647, 0.8669181)
+color_name = "Green"
+cap_color = Color(0.35586664, 0.68, 0.23800002, 1)
+data = SubResource("Resource_mr6bs")
+
+[node name="ToadstoolPeach" parent="Room/Entities/Objects/Items/Toadstools" unique_id=2115539198 groups=["cauldron_puzzle"] instance=ExtResource("10_pio1d")]
+transform = Transform3D(0.5644573, -0.82116944, 0.08407825, 0.82408744, 0.56646293, 1.2085133e-08, -0.047627207, 0.06928779, 0.99645966, -0.695713, 1.9524937, 0.8669181)
+color_name = "Peach"
+cap_color = Color(0.9770357, 0.6036699, 0.44187987, 1)
+data = SubResource("Resource_q8fj5")
+
+[node name="ToadstoolMint" parent="Room/Entities/Objects/Items/Toadstools" unique_id=534482279 groups=["cauldron_puzzle"] instance=ExtResource("10_pio1d")]
+transform = Transform3D(0.5038875, -0.7330528, 0.45687145, 0.82408744, 0.56646293, 4.815847e-08, -0.25880075, 0.37650168, 0.88953304, -2.2411368, 0.82183135, -4.0678)
+color_name = "Mint"
+cap_color = Color(0.38808578, 0.7066774, 0.45944256, 1)
+data = SubResource("Resource_xqarm")
+
+[node name="ToadstoolFuscia" parent="Room/Entities/Objects/Items/Toadstools" unique_id=1063771112 groups=["cauldron_puzzle"] instance=ExtResource("10_pio1d")]
+transform = Transform3D(0.22223015, -0.32329887, -0.91983247, 0.8240873, 0.5664629, 6.9806774e-08, 0.521051, -0.7580222, 0.39231184, -4.16628, 1.3539369, -1.7494003)
+color_name = "Fuscia"
+cap_color = Color(0.9301292, 0.28831077, 0.5309916, 1)
+data = SubResource("Resource_bt7ms")
+
+[node name="ToadstoolSienna" parent="Room/Entities/Objects/Items/Toadstools" unique_id=254600836 groups=["cauldron_puzzle"] instance=ExtResource("10_pio1d")]
+transform = Transform3D(-0.37748814, 0.5491674, 0.74559903, 0.82408744, 0.56646293, 8.478727e-08, -0.42235416, 0.6144388, -0.666395, -4.3903074, 1.950946, -1.5817955)
+color_name = "Sienna"
+cap_color = Color(0.7493615, 0.5086142, 0.19568464, 1)
+data = SubResource("Resource_7vo2i")
+
+[node name="ToadstoolCyan" parent="Room/Entities/Objects/Items/Toadstools" unique_id=1376330480 groups=["cauldron_puzzle"] instance=ExtResource("10_pio1d")]
+transform = Transform3D(-0.2927965, 0.42595914, -0.85605454, 0.82408756, 0.566463, 1.04611914e-07, 0.48492333, -0.7054635, -0.5168857, -4.1831145, 1.950946, -1.1457908)
+color_name = "Cyan"
+cap_color = Color(0.13049997, 0.6358251, 0.87, 1)
+data = SubResource("Resource_pivch")
+
+[node name="Skulls" type="Node3D" parent="Room/Entities/Objects/Items" unique_id=1030521181]
+
+[node name="Skull" parent="Room/Entities/Objects/Items/Skulls" unique_id=875212802 groups=["cauldron_puzzle"] instance=ExtResource("9_e2afd")]
+transform = Transform3D(-0.5088287, -0.17019233, 0.8438767, 1.0572836e-09, 0.9802629, 0.19769858, -0.8608677, 0.10059475, -0.49878594, -4.275802, 0.79167783, -1.2218682)
+note_data = ExtResource("11_2dmuu")
+
+[node name="Skull2" parent="Room/Entities/Objects/Items/Skulls" unique_id=401571364 groups=["cauldron_puzzle"] instance=ExtResource("9_e2afd")]
+transform = Transform3D(0.2979808, -0.18871753, 0.93573153, 1.0572837e-09, 0.980263, 0.19769861, -0.9545719, -0.058910385, 0.29209974, -3.974297, 0.11856365, -2.6035123)
+note_data = ExtResource("12_14q0b")
+
+[node name="Skull3" parent="Room/Entities/Objects/Items/Skulls" unique_id=548610719 groups=["cauldron_puzzle"] instance=ExtResource("9_e2afd")]
+transform = Transform3D(0.5990686, 0.15829682, -0.78489447, -8.687949e-09, 0.9802631, 0.19769865, 0.8006977, -0.118434995, 0.5872446, 0.11766571, 0.39509904, -3.3356276)
+note_data = ExtResource("13_q1s3f")
+
+[node name="Skull4" parent="Room/Entities/Objects/Items/Skulls" unique_id=1976874806 groups=["cauldron_puzzle"] instance=ExtResource("9_e2afd")]
+transform = Transform3D(0.5470108, 0.16549855, -0.8206034, -8.687948e-09, 0.98026305, 0.19769864, 0.8371254, -0.108143255, 0.53621435, -0.63222826, 1.9943964, -4.2965126)
+note_data = ExtResource("14_mr6bs")
+
+[node name="Skull5" parent="Room/Entities/Objects/Items/Skulls" unique_id=375234554 groups=["cauldron_puzzle"] instance=ExtResource("9_e2afd")]
+transform = Transform3D(-0.91410726, 0.080161326, -0.39746967, -1.0809559e-08, 0.9802633, 0.1976987, 0.4054725, 0.18071775, -0.8960658, -0.5056168, 1.3939797, 0.96661353)
+note_data = ExtResource("15_2dmuu")
+note_audio = ExtResource("12_2ey61")
+
+[node name="Incenses" type="Node3D" parent="Room/Entities/Objects/Items" unique_id=1687332891]
+
+[node name="IncenseBalsam" parent="Room/Entities/Objects/Items/Incenses" unique_id=335509404 groups=["cauldron_puzzle"] instance=ExtResource("5_xbsg4")]
+transform = Transform3D(0.942988, 0, -0.33282682, 0, 1, 0, 0.33282682, 0, 0.942988, -2.4361281, 1.0236567, 1.0287125)
+scent = "Balsam"
+base_color = Color(0.3297, 0.7, 0.217, 1)
+data = SubResource("Resource_j1u8h")
+
+[node name="IncenseCitrus" parent="Room/Entities/Objects/Items/Incenses" unique_id=1696393825 groups=["cauldron_puzzle"] instance=ExtResource("5_xbsg4")]
+transform = Transform3D(0.99541444, 0, 0.09565616, 0, 1, 0, -0.09565616, 0, 0.99541444, -1.7833265, 0.77076566, -3.973669)
+scent = "Citrus"
+base_color = Color(0.95, 0.5858333, 0, 1)
+data = SubResource("Resource_w6e77")
+
+[node name="IncenseVanilla" parent="Room/Entities/Objects/Items/Incenses" unique_id=1777208195 groups=["cauldron_puzzle"] instance=ExtResource("5_xbsg4")]
+transform = Transform3D(0.942988, 0, -0.33282682, 0, 1, 0, 0.33282682, 0, 0.942988, -1.9570794, 0.7707658, -3.7794023)
+scent = "Vanilla"
+base_color = Color(1, 0.919, 0.82, 1)
+data = SubResource("Resource_ystin")
+
+[node name="IncenseRose2" parent="Room/Entities/Objects/Items/Incenses" unique_id=1252571339 groups=["cauldron_puzzle"] instance=ExtResource("5_xbsg4")]
+transform = Transform3D(0.81470275, 0, 0.5798788, 0, 1, 0, -0.5798788, 0, 0.81470275, 0.22305751, 0.7707658, -1.9649597)
+scent = "Rose"
+base_color = Color(0.6, 0.39000002, 0.572, 1)
+data = SubResource("Resource_kb430")
+
+[node name="IncenseWetFur" parent="Room/Entities/Objects/Items/Incenses" unique_id=1324638749 groups=["cauldron_puzzle"] instance=ExtResource("5_xbsg4")]
+transform = Transform3D(0.9097544, 0, 0.41514683, 0, 1, 0, -0.41514683, 0, 0.9097544, -2.001608, 1.0236567, 0.772048)
+scent = "Wet Fur"
+base_color = Color(0.6696679, 0.42682523, 0.1797015, 1)
+data = SubResource("Resource_485hv")
+
+[node name="IncenseCinnamon" parent="Room/Entities/Objects/Items/Incenses" unique_id=223962684 groups=["cauldron_puzzle"] instance=ExtResource("5_xbsg4")]
+transform = Transform3D(0.87386334, 0, -0.48617172, 0, 1, 0, 0.48617172, 0, 0.87386334, -3.812073, 1.0236567, 0.75116754)
+scent = "Cinnamon"
+base_color = Color(0.5019608, 0.4, 0.19607843, 1)
+data = SubResource("Resource_xvwct")
+
+[node name="IncenseSeaside" parent="Room/Entities/Objects/Items/Incenses" unique_id=2055039943 groups=["cauldron_puzzle"] instance=ExtResource("5_xbsg4")]
+transform = Transform3D(0.9097544, 0, 0.41514683, 0, 1, 0, -0.41514683, 0, 0.9097544, -2.759419, 1.0236566, 0.8490994)
+scent = "Seaside"
+base_color = Color(0.27539998, 0.7030798, 0.81, 1)
+data = SubResource("Resource_myrx7")
+
+[node name="IncenseVinegar" parent="Room/Entities/Objects/Items/Incenses" unique_id=545586335 groups=["cauldron_puzzle"] instance=ExtResource("5_xbsg4")]
+transform = Transform3D(0.9097544, 0, 0.41514683, 0, 1, 0, -0.41514683, 0, 0.9097544, -3.6985114, 1.0236568, 0.9701414)
+scent = "Vinegar"
+base_color = Color(0.8, 0.744, 0.24000001, 1)
+data = SubResource("Resource_ysh8l")
+
+[node name="Misc" type="Node3D" parent="Room/Entities/Objects/Items" unique_id=1588048705]
+
+[node name="Mallet" parent="Room/Entities/Objects/Items/Misc" unique_id=1232758805 groups=["cauldron_puzzle"] instance=ExtResource("8_sqs31")]
+transform = Transform3D(0.18765607, 0.9240626, 0.3330067, -0.9386491, 0.06883587, 0.33793476, 0.28935006, -0.3759919, 0.88028806, -1.1634603, 0.7171481, -4.226138)
+
+[node name="Key" parent="Room/Entities/Objects/Items/Misc" unique_id=1991645613 instance=ExtResource("7_g11l0")]
+transform = Transform3D(-3.9878937e-08, -0.9123239, -0.40946954, 1, -4.3711385e-08, 3.6701396e-15, -1.7898483e-08, -0.40946954, 0.9123239, -0.6145997, 0.6902163, -4.1442704)
+
+[node name="TableLong" parent="Room/Entities/Objects" unique_id=879442264 instance=ExtResource("14_sqs31")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8355198, -2.3841858e-07, 0.8181045)
+
+[node name="TableShort" parent="Room/Entities/Objects" unique_id=62143013 instance=ExtResource("15_e2afd")]
+transform = Transform3D(0.9931841, 0, -0.116556115, 0, 1, 0, 0.116556115, 0, 0.9931841, -2.0905342, 0, -3.9918435)
+
+[node name="TableShort2" parent="Room/Entities/Objects" unique_id=2072831207 instance=ExtResource("15_e2afd")]
+transform = Transform3D(0.07048912, 0, -0.9975126, 0, 1, 0, 0.9975126, 0, 0.07048912, 0.045910835, 0, -1.7071362)
+
+[node name="MusicBox" parent="Room/Entities/Objects" unique_id=942542168 instance=ExtResource("16_pio1d")]
+transform = Transform3D(-0.5678989, 0, -0.82309836, 0, 1, 0, 0.82309836, 0, -0.5678989, 0.11010647, 0.74999976, -1.6043072)
+
+[node name="Walls" type="Node3D" parent="Room" unique_id=1457490945]
+
+[node name="Floor" type="CSGMesh3D" parent="Room/Walls" unique_id=1030938601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_1l7gq")
+
+[node name="Ceiling" type="CSGMesh3D" parent="Room/Walls" unique_id=1129931693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_14q0b")
+
+[node name="North" type="CSGMesh3D" parent="Room/Walls" unique_id=66058042]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4, 1.7219691)
+use_collision = true
+mesh = SubResource("BoxMesh_bvnae")
+
+[node name="South" type="CSGMesh3D" parent="Room/Walls" unique_id=927139559]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4, -5)
+use_collision = true
+mesh = SubResource("BoxMesh_bvnae")
+
+[node name="East" type="CSGMesh3D" parent="Room/Walls" unique_id=1901545007]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -5, 4, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_bvnae")
+
+[node name="West" type="CSGMesh3D" parent="Room/Walls" unique_id=2109856319]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 1, 4, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_bvnae")

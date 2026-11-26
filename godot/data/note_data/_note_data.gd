@@ -22,6 +22,7 @@ var notes : Array [String] = [
 
 @export var note: String : set = set_note
 @export var modifier: Modifiers : set = set_modifier
+@export var audio: AudioStream
 
 func equals(comparison_data: NoteData) -> bool:
 	#print("Compare: ", get_name_string(), " to ", comparison_data.get_name_string())

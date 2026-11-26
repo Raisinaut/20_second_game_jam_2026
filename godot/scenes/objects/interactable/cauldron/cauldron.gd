@@ -1,14 +1,18 @@
 class_name Cauldron
 extends Area3D
 
+signal item_added(item: ItemData)
+
 @export var data: ItemData
 
 @onready var splash_particles: CPUParticles3D = %SplashParticles
 @onready var splash_trigger: Area3D = %SplashTrigger
+@onready var splash_sfx: VariableStreamPlayer3D = %SplashSFX
 
 var items_in_mix: Array[ItemData] = []
 
 func _ready() -> void:
+	GameManager.cauldron = self
 	splash_trigger.body_entered.connect(_on_splash_trigger_body_entered)
 	# set up splash particles
 	splash_particles.emitting = false
@@ -16,6 +20,7 @@ func _ready() -> void:
 
 func splash() -> void:
 	splash_particles.emitting = true
+	splash_sfx.play_random()
 
 func interact(with_item: Item) -> void:
 	if !with_item:
@@ -30,6 +35,7 @@ func interact(with_item: Item) -> void:
 	add_item_to_mix(with_item)
 
 func add_item_to_mix(item: Item) -> void:
+	item_added.emit(item.data)
 	items_in_mix.append(item.data)
 	print("Added to cauldron: ", item.data.item_name)
 	print("Cauldron mix: ", get_mix_content())

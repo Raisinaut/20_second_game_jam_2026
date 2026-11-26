@@ -1,6 +1,22 @@
 [gd_scene format=3 uid="uid://c8hjcr2esgrkq"]
 
 [ext_resource type="Script" uid="uid://bt005a1kfabu4" path="res://scenes/managers/game_manager/game_manager.gd" id="1_4tpuv"]
+[ext_resource type="AudioStream" uid="uid://bad3lrk4k34nq" path="res://assets/audio/sfx/win_sfx.wav" id="2_imdmq"]
+[ext_resource type="Script" uid="uid://c7i8l2uk7o2my" path="res://general/classes/variable_stream_player.gd" id="3_6fqxo"]
+[ext_resource type="AudioStream" uid="uid://cw3oura3dcr3u" path="res://assets/audio/ambience/room_tone.wav" id="4_6fqxo"]
 
 [node name="GameManager" type="Node" unique_id=802333014]
 script = ExtResource("1_4tpuv")
+
+[node name="WinSFX" type="AudioStreamPlayer" parent="." unique_id=1240587394]
+stream = ExtResource("2_imdmq")
+volume_db = -5.0
+bus = &"SFX"
+script = ExtResource("3_6fqxo")
+metadata/_custom_type_script = "uid://c7i8l2uk7o2my"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=854445237]
+stream = ExtResource("4_6fqxo")
+volume_db = 3.07
+autoplay = true
+bus = &"Ambience"
