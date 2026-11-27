@@ -8,8 +8,11 @@ const SPRINT_SPEED := 4.5
 const CROUCH_SPEED := 2.0
 const ACCEL := 10.0
 const DECEL := 20.0
-const MIN_LOOK_SENSITIVITY := 0.1
-const MAX_LOOK_SENSITIVITY := 0.4
+
+const MIN_LOOK_SENSITIVITY := 0.001
+const MAX_LOOK_SENSITIVITY := 0.005
+const MIN_LOOK_SMOOTHING := 0.0
+const MAX_LOOK_SMOOTHING := 30.0
 
 @onready var head_position: Node3D = %HeadPosition
 @onready var picker_ray: RayCast3D = %PickerRay
@@ -31,8 +34,8 @@ enum MovementModes {
 	SPRINT
 }
 
-var look_sensitivity: float = 0.4
-var mouse_smoothing: float = 50
+var look_sensitivity: float = 0.005
+var look_smoothing: float = 0.0
 
 var input_disabled: bool = false
 var movement_mode := MovementModes.WALK : set = set_movement_mode
@@ -48,6 +51,7 @@ var step_distance: float = 1.2
 var distance_since_step: float = 0.0
 
 func _ready() -> void:
+	load_config_settings()
 	ConfigManager.setting_changed.connect(_on_config_setting_changed)
 	GameManager.player = self
 	movement_mode = movement_mode
@@ -58,6 +62,25 @@ func _ready() -> void:
 	# CONNECT SIGNALS
 	blink_timer.timeout.connect(_on_blink_timer_timeout)
 	screen_blink.blink_close_finished.connect(_on_screen_blink_close_finished)
+
+func load_config_settings() -> void:
+	for s in ConfigManager.current_config.get_sections():
+		for k in ConfigManager.current_config.get_section_keys(s):
+			if get(k) != null:
+				var value = ConfigManager.get_value(s, k)
+				set_property_within_min_max(k, value)
+
+func set_property_within_min_max(property: String, value: Variant) -> void:
+	# Retreive min and max values
+	var min_property = get("MIN_" + property.to_upper())
+	var max_property = get("MAX_" + property.to_upper())
+	if min_property == null or max_property == null:
+		push_error(property, " does not have min and/or max parameters")
+		return
+	# Set mapped value
+	var mapped_value = lerp(min_property, max_property, value)
+	set(property, mapped_value)
+	print(property, ": ", get(property))
 
 func _process(delta):
 	update_input_direction()
@@ -134,6 +157,7 @@ func handle_movement_event(event: InputEvent) -> void:
 
 func handle_rotation_event(event: InputEvent) -> void:
 	target_rotation = -Vector2(event.screen_relative.y, event.screen_relative.x)
+	target_rotation *= look_sensitivity
 	target_rotation = effect_damper(target_rotation)
 
 func interact_with_area(area: InteractArea) -> void:
@@ -171,7 +195,8 @@ func update_velocity(delta: float) -> void:
 		velocity = lerp(velocity, new_velocity, DECEL * delta)
 
 func update_rotation(delta):
-	rotation_velocity = lerp(rotation_velocity, target_rotation * look_sensitivity * 0.01, mouse_smoothing * delta)
+	var smooth_amount: float = min(0.9, look_smoothing * delta)
+	rotation_velocity = lerp(rotation_velocity, target_rotation, 1.0 - smooth_amount)
 	rotate_y(rotation_velocity.y)
 	head_position.rotate_x(rotation_velocity.x)
 	head_position.rotation.x = clamp(head_position.rotation.x, -PI/2, PI/2)
@@ -236,7 +261,7 @@ func _on_blink_timer_timeout() -> void:
 func _on_screen_blink_close_finished() -> void:
 	blink_close_finished.emit()
 
-func _on_config_setting_changed(section, key, value) -> void:
-	print("Player noticed setting change")
-	if section == "gameplay" and key == "look_sensitivity":
-		look_sensitivity = lerp(MIN_LOOK_SENSITIVITY, MAX_LOOK_SENSITIVITY, value)
+func _on_config_setting_changed(_section: String, key: String, value: Variant) -> void:
+	if get(key) != null:
+		print("Player setting change")	
+		set_property_within_min_max(key, value)

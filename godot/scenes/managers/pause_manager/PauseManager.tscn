@@ -8,12 +8,12 @@
 
 [sub_resource type="Gradient" id="Gradient_7sq57"]
 offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.4862745, 0.4862745, 0.4862745, 1)
+colors = PackedColorArray(0.12156863, 0.4117647, 0.12156863, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_7sq57"]
 gradient = SubResource("Gradient_7sq57")
 width = 3
-height = 6
+height = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qnsym"]
 bg_color = Color(0, 1, 0, 1)
@@ -24,7 +24,7 @@ bg_color = Color(0, 1, 0, 1)
 expand_margin_left = 1.0
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_obg6f"]
-color = Color(0.48570347, 0.48570353, 0.4857034, 1)
+color = Color(0.123, 0.41, 0.123, 1)
 grow_begin = 2.0
 grow_end = 2.0
 thickness = 8
@@ -61,7 +61,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_pa71b")
 
 [node name="Overlay" type="ColorRect" parent="Menu" unique_id=2058765888]
 layout_mode = 2
-color = Color(0, 0, 0, 0.73333335)
+color = Color(0, 0, 0, 0.80784315)
 
 [node name="Content" type="MarginContainer" parent="Menu" unique_id=298163146]
 unique_name_in_owner = true
@@ -79,7 +79,8 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_qkl5x")
 theme_override_font_sizes/normal_font_size = 120
-text = "Paused"
+bbcode_enabled = true
+text = "[wave amp=40.0 freq=4.0 connected=0]Paused[/wave]"
 fit_content = true
 horizontal_alignment = 1
 
@@ -93,6 +94,7 @@ layout_mode = 2
 [node name="OptionList" type="VBoxContainer" parent="Menu/Content/VBoxContainer/MarginContainer" unique_id=643083698]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 15
 script = ExtResource("5_obg6f")
 
 [node name="SliderOption" type="HBoxContainer" parent="Menu/Content/VBoxContainer/MarginContainer/OptionList" unique_id=698390415]
@@ -103,6 +105,23 @@ layout_mode = 2
 text = "Look Sensitivity"
 
 [node name="gameplay-look_sensitivity" type="HSlider" parent="Menu/Content/VBoxContainer/MarginContainer/OptionList/SliderOption" unique_id=1555126115 groups=["setting"]]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.1
+value = 0.5
+tick_count = 11
+ticks_on_borders = true
+
+[node name="SliderOption2" type="HBoxContainer" parent="Menu/Content/VBoxContainer/MarginContainer/OptionList" unique_id=1134946432]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Menu/Content/VBoxContainer/MarginContainer/OptionList/SliderOption2" unique_id=1287444882]
+layout_mode = 2
+text = "Look Smoothing"
+
+[node name="gameplay-look_smoothing" type="HSlider" parent="Menu/Content/VBoxContainer/MarginContainer/OptionList/SliderOption2" unique_id=1880358897 groups=["setting"]]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
