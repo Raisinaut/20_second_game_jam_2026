@@ -4,10 +4,11 @@
 [ext_resource type="FontFile" uid="uid://jd6m8sku4p2" path="res://assets/fonts/Germania_One/GermaniaOne-Regular.ttf" id="2_7sq57"]
 [ext_resource type="FontFile" uid="uid://c3jcg3yxkispt" path="res://assets/fonts/Astloch/Astloch-Bold.ttf" id="2_qkl5x"]
 [ext_resource type="Texture2D" uid="uid://u8ibg74mvoan" path="res://assets/textures/ui/shapes/circle.svg" id="3_qnsym"]
+[ext_resource type="Script" uid="uid://ba5shodjfuwir" path="res://scenes/managers/pause_manager/option_list.gd" id="5_obg6f"]
 
 [sub_resource type="Gradient" id="Gradient_7sq57"]
 offsets = PackedFloat32Array(0)
-colors = PackedColorArray(1, 1, 1, 1)
+colors = PackedColorArray(0.4862745, 0.4862745, 0.4862745, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_7sq57"]
 gradient = SubResource("Gradient_7sq57")
@@ -22,6 +23,12 @@ expand_margin_left = 1.0
 bg_color = Color(0, 1, 0, 1)
 expand_margin_left = 1.0
 
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_obg6f"]
+color = Color(0.48570347, 0.48570353, 0.4857034, 1)
+grow_begin = 2.0
+grow_end = 2.0
+thickness = 8
+
 [sub_resource type="Theme" id="Theme_l42mm"]
 Button/font_sizes/font_size = 40
 Button/fonts/font = ExtResource("2_7sq57")
@@ -32,12 +39,14 @@ HSlider/icons/grabber_highlight = ExtResource("3_qnsym")
 HSlider/icons/tick = SubResource("GradientTexture2D_7sq57")
 HSlider/styles/grabber_area = SubResource("StyleBoxFlat_qnsym")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_obg6f")
+HSlider/styles/slider = SubResource("StyleBoxLine_obg6f")
 Label/font_sizes/font_size = 50
 Label/fonts/font = ExtResource("2_7sq57")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pa71b"]
 
 [node name="PauseManager" type="CanvasLayer" unique_id=1990800905]
+layer = 100
 script = ExtResource("1_pa71b")
 
 [node name="Menu" type="PanelContainer" parent="." unique_id=1887651123]
@@ -47,21 +56,26 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-offset_transform_enabled = true
 theme = SubResource("Theme_l42mm")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_pa71b")
 
-[node name="MarginContainer" type="MarginContainer" parent="Menu" unique_id=298163146]
+[node name="Overlay" type="ColorRect" parent="Menu" unique_id=2058765888]
 layout_mode = 2
+color = Color(0, 0, 0, 0.73333335)
+
+[node name="Content" type="MarginContainer" parent="Menu" unique_id=298163146]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
 theme_override_constants/margin_left = 150
 theme_override_constants/margin_top = 150
 theme_override_constants/margin_right = 150
 theme_override_constants/margin_bottom = 100
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Menu/MarginContainer" unique_id=1565465498]
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/Content" unique_id=1565465498]
 layout_mode = 2
 
-[node name="Title" type="RichTextLabel" parent="Menu/MarginContainer/VBoxContainer" unique_id=58068501]
+[node name="Title" type="RichTextLabel" parent="Menu/Content/VBoxContainer" unique_id=58068501]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_qkl5x")
 theme_override_font_sizes/normal_font_size = 120
@@ -69,30 +83,31 @@ text = "Paused"
 fit_content = true
 horizontal_alignment = 1
 
-[node name="Control" type="Control" parent="Menu/MarginContainer/VBoxContainer" unique_id=1348723947]
+[node name="Control" type="Control" parent="Menu/Content/VBoxContainer" unique_id=1348723947]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Menu/MarginContainer/VBoxContainer" unique_id=1266744123]
+[node name="MarginContainer" type="MarginContainer" parent="Menu/Content/VBoxContainer" unique_id=1266744123]
 layout_mode = 2
 
-[node name="OptionList" type="VBoxContainer" parent="Menu/MarginContainer/VBoxContainer/MarginContainer" unique_id=643083698]
+[node name="OptionList" type="VBoxContainer" parent="Menu/Content/VBoxContainer/MarginContainer" unique_id=643083698]
 layout_mode = 2
 size_flags_vertical = 3
+script = ExtResource("5_obg6f")
 
-[node name="SliderOption" type="HBoxContainer" parent="Menu/MarginContainer/VBoxContainer/MarginContainer/OptionList" unique_id=698390415]
+[node name="SliderOption" type="HBoxContainer" parent="Menu/Content/VBoxContainer/MarginContainer/OptionList" unique_id=698390415]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Menu/MarginContainer/VBoxContainer/MarginContainer/OptionList/SliderOption" unique_id=585801995]
+[node name="Label" type="Label" parent="Menu/Content/VBoxContainer/MarginContainer/OptionList/SliderOption" unique_id=585801995]
 layout_mode = 2
-text = "Mouse Sensitivity"
+text = "Look Sensitivity"
 
-[node name="HSlider" type="HSlider" parent="Menu/MarginContainer/VBoxContainer/MarginContainer/OptionList/SliderOption" unique_id=1555126115]
+[node name="gameplay-look_sensitivity" type="HSlider" parent="Menu/Content/VBoxContainer/MarginContainer/OptionList/SliderOption" unique_id=1555126115 groups=["setting"]]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 max_value = 1.0
 step = 0.1
 value = 0.5
-tick_count = 10
+tick_count = 11
 ticks_on_borders = true

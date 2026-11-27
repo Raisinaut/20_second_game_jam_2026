@@ -25,11 +25,11 @@ func current_is_valid() -> bool:
 	return target == current_scents
 
 func correct() -> void:
-	print("Correct solution: ", name)
+	#print("Correct solution: ", name)
 	pass
 
 func incorrect() -> void:
-	print("Incorrect solution: ", name)
+	#print("Incorrect solution: ", name)
 	pass
 
 func validate() -> void:

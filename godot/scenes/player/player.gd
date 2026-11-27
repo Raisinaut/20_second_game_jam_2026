@@ -8,6 +8,8 @@ const SPRINT_SPEED := 4.5
 const CROUCH_SPEED := 2.0
 const ACCEL := 10.0
 const DECEL := 20.0
+const MIN_LOOK_SENSITIVITY := 0.1
+const MAX_LOOK_SENSITIVITY := 0.4
 
 @onready var head_position: Node3D = %HeadPosition
 @onready var picker_ray: RayCast3D = %PickerRay
@@ -29,7 +31,7 @@ enum MovementModes {
 	SPRINT
 }
 
-var mouse_sensitivity: float = 0.4
+var look_sensitivity: float = 0.4
 var mouse_smoothing: float = 50
 
 var input_disabled: bool = false
@@ -46,6 +48,7 @@ var step_distance: float = 1.2
 var distance_since_step: float = 0.0
 
 func _ready() -> void:
+	ConfigManager.setting_changed.connect(_on_config_setting_changed)
 	GameManager.player = self
 	movement_mode = movement_mode
 	blink_timer.start()
@@ -168,7 +171,7 @@ func update_velocity(delta: float) -> void:
 		velocity = lerp(velocity, new_velocity, DECEL * delta)
 
 func update_rotation(delta):
-	rotation_velocity = lerp(rotation_velocity, target_rotation * mouse_sensitivity * 0.01, mouse_smoothing * delta)
+	rotation_velocity = lerp(rotation_velocity, target_rotation * look_sensitivity * 0.01, mouse_smoothing * delta)
 	rotate_y(rotation_velocity.y)
 	head_position.rotate_x(rotation_velocity.x)
 	head_position.rotation.x = clamp(head_position.rotation.x, -PI/2, PI/2)
@@ -232,3 +235,8 @@ func _on_blink_timer_timeout() -> void:
 
 func _on_screen_blink_close_finished() -> void:
 	blink_close_finished.emit()
+
+func _on_config_setting_changed(section, key, value) -> void:
+	print("Player noticed setting change")
+	if section == "gameplay" and key == "look_sensitivity":
+		look_sensitivity = lerp(MIN_LOOK_SENSITIVITY, MAX_LOOK_SENSITIVITY, value)

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://8awt68p2l58s"]
+
+[ext_resource type="Script" uid="uid://dre8y4mxposdp" path="res://scenes/managers/config_manager/config_manager.gd" id="1_btfgr"]
+
+[node name="ConfigManager" type="Node" unique_id=702273458]
+script = ExtResource("1_btfgr")
